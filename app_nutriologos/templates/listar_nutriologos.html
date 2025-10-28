@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block titulo %}Nutriólogos | Clínica Nutricional{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-dark">Lista de Nutriólogos</h2>
+    <a href="{% url 'app_nutriologos:crear_nutriologo' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Agregar Nutriólogo
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for nutriologo in nutriologos %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+
+            {% if nutriologo.foto %}
+                <img src="{{ nutriologo.foto.url }}" class="card-img-top" alt="{{ nutriologo.nombre }}">
+            {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center bg-light card-img-placeholder">
+                    <i class="bi bi-person-badge" style="font-size: 5rem; color: #6c757d;"></i>
+                </div>
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ nutriologo.nombre }} {{ nutriologo.apellido }}</h5>
+                <p class="card-text text-muted">
+                    <i class="bi bi-envelope"></i> {{ nutriologo.correo }} <br>
+                    <i class="bi bi-geo-alt"></i> {{ nutriologo.direccion }} <br>
+                    <i class="bi bi-telephone"></i> {{ nutriologo.telefono }}
+                </p>
+                <a href="{% url 'app_nutriologos:detalle_nutriologo' nutriologo.id %}" class="btn btn-outline-primary w-100 mb-1">
+                    Ver Detalle y Recetas
+                </a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'app_nutriologos:editar_nutriologo' nutriologo.id %}" class="btn btn-warning flex-fill">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a href="{% url 'app_nutriologos:borrar_nutriologo' nutriologo.id %}" class="btn btn-danger flex-fill">
+                        <i class="bi bi-trash"></i> Borrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-emoji-frown"></i> No hay nutriólogos registrados.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

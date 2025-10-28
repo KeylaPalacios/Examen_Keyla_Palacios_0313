@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ nutriologo.nombre }} {{ nutriologo.apellido }} | Clínica Nutricional{% endblock %}
+
+{% block contenido %}
+<div class="row g-5">
+
+    <!-- Información del Nutriólogo -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            {% if nutriologo.foto %}
+                <img src="{{ nutriologo.foto.url }}" class="card-img-top" alt="{{ nutriologo.nombre }}" style="height: 300px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height: 300px;">
+                    <i class="bi bi-person-badge" style="font-size: 8rem; color: #6c757d;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h3>{{ nutriologo.nombre }} {{ nutriologo.apellido }}</h3>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Correo:</strong> {{ nutriologo.correo }}</li>
+                    <li class="list-group-item"><strong>Teléfono:</strong> {{ nutriologo.telefono }}</li>
+                    <li class="list-group-item"><strong>Dirección:</strong> {{ nutriologo.direccion }}</li>
+                </ul>
+                <div class="d-grid gap-2 mt-3">
+                    <a href="{% url 'app_nutriologos:editar_nutriologo' nutriologo.id %}" class="btn btn-warning">
+                        <i class="bi bi-pencil"></i> Editar Nutriólogo
+                    </a>
+                    <a href="{% url 'app_nutriologos:borrar_nutriologo' nutriologo.id %}" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Borrar Nutriólogo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recetas del Nutriólogo -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4><i class="bi bi-journal-bookmark"></i> Recetas</h4>
+                <a href="{% url 'app_nutriologos:crear_receta' nutriologo.id %}" class="btn btn-light btn-sm">
+                    <i class="bi bi-plus-circle"></i> Añadir Receta
+                </a>
+            </div>
+            <div class="card-body">
+                {% if nutriologo.recetas.all %}
+                    <ul class="list-group">
+                        {% for receta in nutriologo.recetas.all %}
+                            <li class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Tipo de Comida:</strong> {{ receta.tipocomida }} <br>
+                                        <strong>Ingredientes:</strong> {{ receta.ingredientes }} <br>
+                                        {% if receta.medicamento %}
+                                            <strong>Medicamento:</strong> {{ receta.medicamento }} <br>
+                                        {% endif %}
+                                        {% if receta.alergias %}
+                                            <strong>Alergias:</strong> {{ receta.alergias }} <br>
+                                        {% endif %}
+                                        <strong>Duración:</strong> {{ receta.duracion }}
+                                    </div>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'app_nutriologos:editar_receta' nutriologo.id receta.id %}" class="btn btn-outline-secondary btn-sm" title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'app_nutriologos:borrar_receta' nutriologo.id receta.id %}" class="btn btn-outline-danger btn-sm" title="Borrar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="alert alert-light text-center mb-0">
+                        <i class="bi bi-journal-bookmark"></i> No hay recetas registradas para este nutriólogo.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
